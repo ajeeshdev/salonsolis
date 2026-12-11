@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salon Solis | Toronto's Best Hair Salon & Makeover Studio | Harbord Village</title>
+<meta name="description" content="Salon Solis is a 5-star L'Oréal Professionnel salon in Toronto's Harbord Village. Haircuts, colour, extensions, bridal and makeup by master stylist Ernesto Domanico. Book online today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/collection-2019-01.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Salon Solis","url":"https://salonsolis.com/torontosbestsalon/","telephone":"+1-416-832-2419","email":"info@salonsolis.com",
+"address":{"@type":"PostalAddress","streetAddress":"100 Harbord St, 2nd Floor","addressLocality":"Toronto","addressRegion":"ON","postalCode":"M5S 1G6","addressCountry":"CA"}}
+</script>
+<style>
+:root{
+  --black:#0f0d0b; --black-2:#1b1814; --cream:#f6f1e9; --cream-2:#ede5d8; --line:#ddd3c3; --line-dk:#2e2a24;
+  --ink-2:#4b453d; --muted:#857c70; --gold:#c9a46a; --gold-dk:#a8844b; --blush:#ead9cc;
+  --display:"Marcellus",Georgia,serif; --sans:"Jost",system-ui,sans-serif; --brand:"Montserrat",sans-serif;
+  --r:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--black);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:87%;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;letter-spacing:-.015em}
+h2{font-size:clamp(2.2rem,4.4vw,4rem)}
+em,i{font-style:normal}
+/* Marcellus draws "1" like "I": numbers use Jost */
+.stats strong,.step .num,.count,.big15{font-family:var(--sans)!important;font-weight:400}
+h2 em,h1 em{color:var(--gold-dk)}
+.dark h2 em,.dark h1 em{color:var(--gold)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:18px}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.dark{background:var(--black);color:var(--cream)}
+.dark .eyebrow{color:var(--gold)}
+section{padding:120px 0}
+.lead{font-size:1.15rem;color:var(--ink-2);max-width:58ch}
+.dark .lead{color:#bdb3a5}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-radius:0;transition:background .2s,color .2s,transform .2s;white-space:nowrap;border:1px solid transparent;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--black)}
+.btn-gold:hover{background:#d8b57d}
+.btn-dark{background:var(--black);color:var(--cream)}
+.btn-dark:hover{background:#2a251f}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:currentColor}
+.btn-line:hover span{color:var(--black)}
+.dark .btn-line:hover span,.slide-ui .btn-line:hover span{color:var(--black)}
+.btn-line.on-light:hover span{color:var(--cream)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* logo: rebuilt as live text so it stays sharp (source PNG is 116x31) */
+.logo{font-family:var(--brand);font-weight:600;font-size:2rem;letter-spacing:.2em;line-height:1;text-decoration:none;color:var(--cream);display:flex;flex-direction:column}
+.logo small{font-family:var(--sans);font-size:.55rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:6px}
+
+/* utility bar */
+.util{background:var(--gold);color:var(--black);font-size:.78rem;font-weight:600}
+.util .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+.util a{text-decoration:none}
+.util a:hover{text-decoration:underline}
+
+/* header + exact menu */
+.top{position:sticky;top:0;z-index:50;background:rgba(15,13,11,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-dk)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:86px;gap:24px}
+.menu{display:flex;align-items:center;list-style:none;gap:4px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.menu>li{position:relative}
+.menu>li>a{display:flex;align-items:center;gap:6px;padding:12px 14px;color:#d6cdbf;text-decoration:none}
+.menu>li>a:hover,.menu>li:focus-within>a{color:var(--gold)}
+.menu>li.has-sub>a::after{content:"";width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.menu>li.current>a{color:#fff}
+.menu .book>a{background:var(--gold);color:var(--black)!important;padding:14px 20px;margin-left:10px}
+.menu .book>a:hover{background:#d8b57d}
+.sub{position:absolute;top:100%;left:0;min-width:260px;list-style:none;background:var(--cream);color:var(--black);padding:10px 0;box-shadow:0 24px 50px -20px rgba(0,0,0,.5);border-top:2px solid var(--gold);opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
+.menu .book .sub{left:auto;right:0}
+.menu>li:hover .sub,.menu>li:focus-within .sub{opacity:1;visibility:visible;transform:none}
+.sub a{display:block;padding:10px 22px;text-decoration:none;letter-spacing:.06em;text-transform:none;font-size:.9rem;font-weight:500}
+.sub a:hover{background:var(--cream-2);color:var(--gold-dk)}
+.burger{display:none;background:none;border:0;color:var(--cream);width:44px;height:44px;cursor:pointer}
+.burger span,.burger span::before,.burger span::after{display:block;width:24px;height:1.5px;background:currentColor;margin:auto;position:relative;content:""}
+.burger span::before{position:absolute;top:-8px}.burger span::after{position:absolute;top:8px}
+
+/* mobile menu panel */
+.mnav{position:fixed;inset:0;z-index:80;background:var(--black);color:var(--cream);padding:24px 7% 120px;overflow-y:auto;transform:translateX(100%);transition:transform .3s}
+.mnav.open{transform:none}
+.mnav .x{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.mnav .x button{background:none;border:0;color:var(--cream);font-size:2rem;width:44px;height:44px;cursor:pointer}
+.mnav>a,.mnav summary{display:block;font-family:var(--display);font-size:1.7rem;padding:12px 0;border-bottom:1px solid var(--line-dk);text-decoration:none;cursor:pointer;list-style:none}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary::after{content:"+";float:right;color:var(--gold)}
+.mnav details[open] summary::after{content:"–"}
+.mnav details a{display:block;padding:10px 0 10px 16px;color:#bdb3a5;text-decoration:none;font-size:1rem}
+.mnav .btn{margin-top:28px;width:100%}
+
+/* HERO SLIDER (old site's collection slider, modernised) */
+.slider{position:relative;height:clamp(460px,44vw,760px);overflow:hidden;background:var(--black)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:30% 30%;transform:scale(1.08);transition:transform 7s ease-out}
+.slide.active img{transform:scale(1)}
+.slider::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,13,11,.82) 0%,rgba(15,13,11,.45) 45%,rgba(15,13,11,.05) 75%),linear-gradient(0deg,rgba(15,13,11,.7) 0%,transparent 35%);pointer-events:none}
+.slide-ui{position:absolute;inset:0;z-index:2;color:var(--cream);display:flex;flex-direction:column;justify-content:center}
+.slide-ui h1{font-size:clamp(2.6rem,5.2vw,5rem);max-width:11ch;margin-bottom:22px}
+.slide-ui .lead{color:#e3dacd;margin-bottom:34px;max-width:46ch}
+.slide-ui .eyebrow{color:var(--gold)}
+.slide-bar{position:absolute;left:0;right:0;bottom:28px;z-index:3}
+.slide-bar .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;color:#e3dacd}
+.credit{font-size:.8rem;max-width:52ch;line-height:1.5;min-height:2.4em}
+.credit b{color:var(--gold);font-weight:600;display:block;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;margin-bottom:2px}
+.ctrls{display:flex;align-items:center;gap:16px;flex:none}
+.count{font-family:var(--display);font-size:1.1rem;letter-spacing:.05em}
+.count i{color:#8a8175;font-style:normal}
+.ctrls button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,241,233,.4);background:transparent;color:var(--cream);cursor:pointer;font-size:1.1rem;transition:.2s}
+.ctrls button:hover{background:var(--cream);color:var(--black)}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0;z-index:3}
+.progress.run{animation:prog 6s linear forwards}
+@keyframes prog{to{width:100%}}
+
+/* marquee */
+.marquee{background:var(--black);color:var(--cream);border-top:1px solid var(--line-dk);overflow:hidden;white-space:nowrap;padding:22px 0}
+.marquee div{display:inline-block;animation:mq 38s linear infinite;font-family:var(--display);font-size:1.6rem;letter-spacing:.04em}
+.marquee span{margin:0 28px}
+.marquee span:nth-child(even){color:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:80px;align-items:end}
+.intro h2{font-size:clamp(2rem,3.6vw,3.3rem)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:70px;grid-column:1/-1}
+.stats div{padding:30px 0 0;border-right:1px solid var(--line);padding-right:24px}
+.stats div+div{padding-left:28px}
+.stats div:last-child{border:0}
+.stats strong{display:block;font-family:var(--display);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:400;line-height:1}
+.stats span{color:var(--muted);font-size:.9rem}
+.gold{color:var(--gold-dk)}
+
+/* services: editorial list with hover preview */
+.svc-wrap{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:start}
+.svc-list{list-style:none;border-top:1px solid var(--line)}
+.svc-list a{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s}
+.svc-list a:hover,.svc-list a:focus-visible{padding-left:16px}
+.svc-list .n{font-family:var(--display);color:var(--gold-dk);font-size:1.1rem}
+.svc-list h3{font-size:clamp(1.6rem,2.8vw,2.5rem)}
+.svc-list p{color:var(--muted);font-size:.95rem;margin-top:4px}
+.svc-list .arr{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s;font-size:1.1rem}
+.svc-list a:hover .arr{background:var(--black);color:var(--cream);border-color:var(--black)}
+.svc-list .thumb{display:none}
+.preview{position:sticky;top:120px;aspect-ratio:3/4;overflow:hidden;background:var(--cream-2)}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s,transform .8s;transform:scale(1.05)}
+.preview img.on{opacity:1;transform:none}
+
+/* ernesto */
+.ernesto .wrap{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.collage{position:relative;padding:0 18% 18% 0}
+.collage img:first-of-type{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%}
+.collage img:nth-of-type(2){position:absolute;right:0;bottom:0;width:42%;aspect-ratio:3/4;object-position:center top;object-fit:cover;border:10px solid var(--black)}
+.collage .tag{position:absolute;top:28px;left:-18px;background:var(--gold);color:var(--black);font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:10px 16px}
+.ticks{list-style:none;margin:32px 0 40px;display:grid;gap:14px}
+.ticks li{display:flex;gap:14px;color:#d6cdbf}
+.ticks li::before{content:"✦";color:var(--gold)}
+
+/* experiences (old site's 4 intro cards) */
+.exp{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.card{text-decoration:none;display:block}
+.card .img{aspect-ratio:3/4;overflow:hidden;margin-bottom:20px;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover img{transform:scale(1.06)}
+.card .img span{position:absolute;top:14px;left:14px;background:var(--cream);font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:7px 11px}
+.card h3{font-size:1.6rem;margin-bottom:8px}
+.card p{color:var(--ink-2);font-size:.95rem;margin-bottom:12px}
+.card .more{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:3px}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:64px;flex-wrap:wrap}
+
+/* reviews */
+.reviews{background:var(--blush)}
+.rv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.rv{background:var(--cream);padding:34px 30px;display:flex;flex-direction:column}
+.rv .stars{color:var(--gold-dk);letter-spacing:3px;margin-bottom:18px}
+.rv blockquote{font-family:var(--display);font-size:1.3rem;line-height:1.35;flex:1;margin-bottom:26px}
+.rv figcaption{display:flex;align-items:center;gap:12px;font-weight:700;font-size:.9rem}
+.rv figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.rv figcaption span{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+.rv a{text-decoration:none}
+
+/* wedding banner */
+.wedding{position:relative;padding:160px 0;color:var(--cream);overflow:hidden}
+.wedding .bg{position:absolute;inset:0;background:url("images/evening-2013.jpg") center 30%/cover}
+.wedding .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,13,11,.9),rgba(15,13,11,.4) 65%,rgba(15,13,11,.1))}
+.wedding .wrap{position:relative}
+.wedding .inner{max-width:600px}
+.wedding .eyebrow{color:var(--gold)}
+.wedding h2{margin-bottom:20px}
+.wedding p{color:#e3dacd;font-size:1.15rem;margin-bottom:36px}
+.big15{position:absolute;right:6%;bottom:-40px;font-family:var(--display);font-size:clamp(10rem,22vw,22rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,164,106,.55);pointer-events:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:44px 40px 0 0}
+.step+.step{padding-left:40px;border-left:1px solid var(--line)}
+.step .num{font-family:var(--display);font-size:4rem;line-height:1;color:var(--gold-dk);display:block;margin-bottom:20px}
+.step h3{font-size:1.7rem;margin-bottom:10px}
+.step p{color:var(--ink-2)}
+
+/* news */
+.news{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+.post{text-decoration:none;display:block}
+.post .img{overflow:hidden;aspect-ratio:4/3;margin-bottom:20px}
+.post:first-child .img{aspect-ratio:16/11}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.post:hover img{transform:scale(1.05)}
+.post time{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dk)}
+.post h3{font-size:1.5rem;margin:8px 0}
+.post:first-child h3{font-size:2rem}
+.post p{color:var(--ink-2);font-size:.95rem}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:stretch}
+.visit dl{display:grid;gap:26px;margin:36px 0 40px}
+.visit dt{font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.visit dd{font-size:1.35rem;line-height:1.45;font-weight:500}
+.visit dd a{text-decoration:none}
+.visit dd a:hover{color:var(--gold)}
+.map{position:relative;display:block;min-height:440px;overflow:hidden;background:var(--black-2);text-decoration:none}
+.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:sepia(.25) saturate(.8);transition:transform .8s}
+.map:hover img{transform:scale(1.04)}
+.pin{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-30px 0 0 -15px;background:var(--gold);border:3px solid var(--black);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.pin-label{position:absolute;left:50%;top:50%;transform:translate(-50%,14px);background:var(--black);color:var(--cream);padding:10px 16px;font-size:.85rem;white-space:nowrap;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.pin-label b{display:block;color:var(--gold);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.map-open{position:absolute;right:16px;top:16px;background:var(--cream);color:var(--black);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px}
+.osm{position:absolute;right:6px;bottom:4px;font-size:.65rem;color:#333;background:rgba(255,255,255,.7);padding:1px 5px}
+
+/* final */
+.final{text-align:center;padding:140px 0}
+.final h2{font-size:clamp(2.6rem,6vw,5.4rem);margin-bottom:20px}
+.final p{color:var(--ink-2);max-width:50ch;margin:0 auto 40px;font-size:1.1rem}
+.final .cta-row{justify-content:center}
+
+footer{background:var(--black);color:#9a9184;font-size:.9rem;padding:80px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:40px;padding-bottom:50px;border-bottom:1px solid var(--line-dk)}
+footer h4{color:var(--cream);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer .about p{margin-top:18px;max-width:34ch}
+.fbase{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:28px;font-size:.8rem;border-top:1px solid var(--line-dk)}
+.fnav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+.ftext{font-size:.78rem;line-height:1.75;color:#6f675c;padding:32px 0}
+.gold-link{color:var(--gold);font-weight:600}
+.frating{margin:18px 0;color:var(--cream)}
+.frating .stars{color:var(--gold);letter-spacing:2px}
+.loreal{border:1px solid var(--line-dk)}
+
+.mbar{display:none}
+
+/* scroll reveal */
+.rv-up{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.rv-up.in{opacity:1;transform:none}
+
+@media (max-width:1180px){
+  .menu{display:none}
+  .burger{display:block}
+  .exp,.rv-grid{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .wrap{width:auto;margin:0 22px}
+  section{padding:84px 0}
+  .util .hide-s{display:none}
+  .intro .wrap,.svc-wrap,.ernesto .wrap,.visit .wrap{grid-template-columns:1fr;gap:48px}
+  .preview{display:none}
+  .svc-list a{grid-template-columns:84px 1fr auto}
+  .svc-list .n{display:none}
+  .svc-list .thumb{display:block;width:84px;height:84px;object-fit:cover}
+  .stats{grid-template-columns:1fr;margin-top:40px}
+  .stats div,.stats div+div{border-right:0;border-bottom:1px solid var(--line);padding:22px 0}
+  .steps,.news{grid-template-columns:1fr}
+  .step,.step+.step{padding:32px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .slider{height:78vh;min-height:520px}
+  .slide img{object-position:center 30%}
+  .slider::after{background:linear-gradient(0deg,rgba(15,13,11,.92) 0%,rgba(15,13,11,.55) 50%,rgba(15,13,11,.2) 100%)}
+  .slide-ui{justify-content:flex-end;padding-bottom:150px}
+  .credit{display:none}
+  .slide-bar .wrap{justify-content:flex-start}
+}
+@media (max-width:600px){
+  .top .wrap{height:70px}
+  .logo{font-size:1.6rem}
+  .exp,.rv-grid,.fgrid{grid-template-columns:1fr}
+  .cta-row .btn{flex:1}
+  .collage{padding:0 12% 12% 0}
+  .collage .tag{left:0}
+  .big15{font-size:9rem;bottom:-20px}
+  .mbar{display:grid;grid-template-columns:1fr 1.6fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--black);border-top:1px solid var(--line-dk);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .mbar .btn{padding:15px;color:var(--cream)}
+  .mbar .btn-gold{color:var(--black)}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv-up{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="util">
+  <div class="wrap">
+    <span>✦ Now open in Harbord Village · 100 Harbord St., 2nd Floor</span>
+    <span class="hide-s"><a href="tel:+14168322419">416-832-2419</a> &nbsp;·&nbsp; <a href="https://salonsolis.com/torontosbestsalon/new-client-waive/">New clients: book with Ernesto →</a></span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://salonsolis.com/torontosbestsalon/" aria-label="Salon Solis home">Solis<small>L'Oréal Professionnel Salon</small></a>
+
+    <!-- same menu and sub-menus as the current site -->
+    <nav aria-label="Main">
+      <ul class="menu">
+        <li class="current"><a href="https://salonsolis.com/torontosbestsalon/">Home</a></li>
+        <li class="has-sub"><a href="https://salonsolis.com/torontosbestsalon/about/">About</a>
+          <ul class="sub">
+            <li><a href="https://salonsolis.com/torontosbestsalon/about/bio/">Bio</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/about/solis-experience/">Solis Experience</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/about/products/">Best L'Oreal Products</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/about/testimonials/">Testimonials</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/about/ernesto-domanico/">Ernesto Domanico</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/best-salon-in-the-greater-toronto-area-gta/">Best in The GTA</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/canadas-best-salon/">Canada's Best Salon</a></li>
+          </ul>
+        </li>
+        <li class="has-sub"><a href="https://salonsolis.com/torontosbestsalon/portfolio/">Media</a>
+          <ul class="sub">
+            <li><a href="https://salonsolis.com/torontosbestsalon/portfolio/portfolio-1/">Portfolio Gallery</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/portfolio/videos/">Videos</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/blog/">News and Events</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/alternate-website/">Alternate Solis Website</a></li>
+          </ul>
+        </li>
+        <li class="has-sub"><a href="https://salonsolis.com/torontosbestsalon/services/">Best Services</a>
+          <ul class="sub">
+            <li><a href="https://salonsolis.com/torontosbestsalon/blog/haircutting-styling/">Best Haircutting and Styling</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/blog/colouring-services/">Best Colouring Services</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/blog/hair-extentions/">Best Hair Extensions</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/blog/bridal-packages/">Best Bridal Packages and Make-Up</a></li>
+            <li><a href="https://salonsolis.com/torontosbestsalon/blog/photography-studio-packages/">Best Photography Studio Packages</a></li>
+          </ul>
+        </li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/contacts/">Contact Us</a></li>
+        <li class="has-sub book"><a href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book Online</a>
+          <ul class="sub">
+            <li><a href="https://salonsolis.com/torontosbestsalon/new-client-waive/">Book With Ernesto</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <button class="burger" aria-label="Open menu" aria-controls="mnav" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<!-- mobile menu: same items, sub-menus as accordions -->
+<div class="mnav" id="mnav" aria-label="Menu" hidden>
+  <div class="x"><span class="logo">Solis</span><button aria-label="Close menu">×</button></div>
+  <a href="https://salonsolis.com/torontosbestsalon/">Home</a>
+  <details><summary>About</summary>
+    <a href="https://salonsolis.com/torontosbestsalon/about/">About Salon Solis</a>
+    <a href="https://salonsolis.com/torontosbestsalon/about/bio/">Bio</a>
+    <a href="https://salonsolis.com/torontosbestsalon/about/solis-experience/">Solis Experience</a>
+    <a href="https://salonsolis.com/torontosbestsalon/about/products/">Best L'Oreal Products</a>
+    <a href="https://salonsolis.com/torontosbestsalon/about/testimonials/">Testimonials</a>
+    <a href="https://salonsolis.com/torontosbestsalon/about/ernesto-domanico/">Ernesto Domanico</a>
+    <a href="https://salonsolis.com/torontosbestsalon/best-salon-in-the-greater-toronto-area-gta/">Best in The GTA</a>
+    <a href="https://salonsolis.com/torontosbestsalon/canadas-best-salon/">Canada's Best Salon</a>
+  </details>
+  <details><summary>Media</summary>
+    <a href="https://salonsolis.com/torontosbestsalon/portfolio/">Media</a>
+    <a href="https://salonsolis.com/torontosbestsalon/portfolio/portfolio-1/">Portfolio Gallery</a>
+    <a href="https://salonsolis.com/torontosbestsalon/portfolio/videos/">Videos</a>
+    <a href="https://salonsolis.com/torontosbestsalon/blog/">News and Events</a>
+    <a href="https://salonsolis.com/torontosbestsalon/alternate-website/">Alternate Solis Website</a>
+  </details>
+  <details><summary>Best Services</summary>
+    <a href="https://salonsolis.com/torontosbestsalon/services/">All Services</a>
+    <a href="https://salonsolis.com/torontosbestsalon/blog/haircutting-styling/">Best Haircutting and Styling</a>
+    <a href="https://salonsolis.com/torontosbestsalon/blog/colouring-services/">Best Colouring Services</a>
+    <a href="https://salonsolis.com/torontosbestsalon/blog/hair-extentions/">Best Hair Extensions</a>
+    <a href="https://salonsolis.com/torontosbestsalon/blog/bridal-packages/">Best Bridal Packages and Make-Up</a>
+    <a href="https://salonsolis.com/torontosbestsalon/blog/photography-studio-packages/">Best Photography Studio Packages</a>
+  </details>
+  <a href="https://salonsolis.com/torontosbestsalon/contacts/">Contact Us</a>
+  <details><summary>Book Online</summary>
+    <a href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book Online</a>
+    <a href="https://salonsolis.com/torontosbestsalon/new-client-waive/">Book With Ernesto</a>
+  </details>
+  <a class="btn btn-gold" href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book your appointment</a>
+</div>
+
+<main>
+<!-- HERO SLIDER: same 12 collection slides as the current site -->
+<section class="slider" id="slider" aria-roledescription="carousel" aria-label="Salon Solis collections" style="padding:0">
+  <div class="slides">
+    <div class="slide active" data-c="Salon Solis 2019 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado."><img src="images/collection-2019-01.jpg" alt="Salon Solis 2019 Collection look" fetchpriority="high"></div>
+    <div class="slide" data-c="Salon Solis 2019 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado."><img data-src="images/collection-2019-02.jpg" alt="Salon Solis 2019 Collection look"></div>
+    <div class="slide" data-c="Salon Solis 2019 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado."><img data-src="images/collection-2019-03.jpg" alt="Salon Solis 2019 Collection look"></div>
+    <div class="slide" data-c="Salon Solis 2019 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado."><img data-src="images/collection-2019-04.jpg" alt="Salon Solis 2019 Collection look"></div>
+    <div class="slide" data-c="Salon Solis 2019 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado."><img data-src="images/collection-2019-05.jpg" alt="Salon Solis 2019 Collection look"></div>
+    <div class="slide" data-c="Salon Solis 2014 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado. Models: Christine Duff and Fiona Spencer. Make-up: Rosemary Camillo."><img data-src="images/collection-2014-12.jpg" alt="Salon Solis 2014 Collection look"></div>
+    <div class="slide" data-c="Salon Solis 2014 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado. Models: Christine Duff and Fiona Spencer. Make-up: Rosemary Camillo."><img data-src="images/collection-2014-09.jpg" alt="Salon Solis 2014 Collection look"></div>
+    <div class="slide" data-c="Salon Solis 2014 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado. Models: Christine Duff and Fiona Spencer. Make-up: Rosemary Camillo."><img data-src="images/collection-2014-11.jpg" alt="Salon Solis 2014 Collection look"></div>
+    <div class="slide" data-c="Salon Solis 2014 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado. Models: Christine Duff and Fiona Spencer. Make-up: Rosemary Camillo."><img data-src="images/collection-2014-07.jpg" alt="Salon Solis 2014 Collection look"></div>
+    <div class="slide" data-c="Salon Solis 2014 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado. Models: Christine Duff and Fiona Spencer. Make-up: Rosemary Camillo."><img data-src="images/collection-2014-10.jpg" alt="Salon Solis 2014 Collection look"></div>
+    <div class="slide" data-c="Salon Solis 2014 Collection|Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado. Models: Christine Duff and Fiona Spencer. Make-up: Rosemary Camillo."><img data-src="images/collection-2014-08.jpg" alt="Salon Solis 2014 Collection look"></div>
+    <div class="slide" data-c="Solis Evening Look · 2013 Collection|Toronto's Best Hair Salon. Change your look. Change your life."><img data-src="images/evening-2013.jpg" alt="Solis Evening Look, 2013 Collection"></div>
+  </div>
+
+  <div class="slide-ui">
+    <div class="wrap">
+      <p class="eyebrow">★★★★★ 5.0 from 650 reviews · L'Oréal Professionnel Salon</p>
+      <h1>Change your look. <em>Change your life.</em></h1>
+      <p class="lead">Cuts, colour, extensions and bridal by master stylist Ernesto Domanico, now in the heart of Harbord Village.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book online →</a>
+        <a class="btn btn-line" href="tel:+14168322419"><span>Call 416-832-2419</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bar">
+    <div class="wrap">
+      <p class="credit" aria-live="polite"><b>Salon Solis 2019 Collection</b>Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado.</p>
+      <div class="ctrls">
+        <span class="count"><span id="cur">01</span> <i>/ 12</i></span>
+        <button id="prev" aria-label="Previous slide">←</button>
+        <button id="next" aria-label="Next slide">→</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress" id="prog"></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Haircutting &amp; Styling</span><span>✦</span><span>Colour</span><span>✦</span><span>Hair Extensions</span><span>✦</span><span>Bridal &amp; Make-Up</span><span>✦</span><span>Photography Studio</span><span>✦</span>
+  <span>Haircutting &amp; Styling</span><span>✦</span><span>Colour</span><span>✦</span><span>Hair Extensions</span><span>✦</span><span>Bridal &amp; Make-Up</span><span>✦</span><span>Photography Studio</span><span>✦</span>
+</div></div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="wrap">
+    <div class="rv-up">
+      <p class="eyebrow">Welcome to Solis</p>
+      <h2>Toronto's best hair salon and makeover studio, <em>now in a new home.</em></h2>
+    </div>
+    <div class="rv-up">
+      <p class="lead">Salon Solis is a L'Oréal Professionnel salon with a perfect 5-star rating in downtown Toronto. Our stylists and image consultants create looks built around you, for everyday, for your wedding and for the camera.</p>
+      <div class="cta-row" style="margin-top:28px">
+        <a class="btn btn-dark" href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book online</a>
+        <a class="btn btn-line on-light" href="https://salonsolis.com/torontosbestsalon/about/"><span>About us</span></a>
+      </div>
+    </div>
+    <div class="stats rv-up">
+      <div><strong>5.0 <span class="gold" aria-hidden="true">★</span></strong><span>Perfect rating from 650 reviews</span></div>
+      <div><strong>L'Oréal</strong><span>Professionnel salon</span></div>
+      <div><strong>Up to 15</strong><span>Guests per bridal party</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv-up">
+      <div><p class="eyebrow">Best Services</p><h2>What we <em>do best.</em></h2></div>
+      <a class="btn btn-line on-light" href="https://salonsolis.com/torontosbestsalon/services/"><span>All services</span></a>
+    </div>
+    <div class="svc-wrap">
+      <ul class="svc-list rv-up">
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/haircutting-styling/" data-i="0"><span class="n">01</span><img class="thumb" src="images/haircut-styling.jpg" alt="" loading="lazy"><div><h3>Haircutting &amp; Styling</h3><p>Precision cuts and curly hair styling, tailored to your face and lifestyle.</p></div><span class="arr">→</span></a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/colouring-services/" data-i="1"><span class="n">02</span><img class="thumb" src="images/collection-2014-09.jpg" alt="" loading="lazy"><div><h3>Colouring Services</h3><p>Rich, dimensional colour with L'Oréal Professionnel.</p></div><span class="arr">→</span></a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/hair-extentions/" data-i="2"><span class="n">03</span><img class="thumb" src="images/collection-2014-11.jpg" alt="" loading="lazy"><div><h3>Hair Extensions</h3><p>Length and volume that blends seamlessly with your own hair.</p></div><span class="arr">→</span></a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/bridal-packages/" data-i="3"><span class="n">04</span><img class="thumb" src="images/bridal.jpg" alt="" loading="lazy"><div><h3>Bridal Packages &amp; Make-Up</h3><p>Custom wedding-day hair and make-up for you and your party.</p></div><span class="arr">→</span></a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/photography-studio-packages/" data-i="4"><span class="n">05</span><img class="thumb" src="images/photography.jpg" alt="" loading="lazy"><div><h3>Photography Studio Packages</h3><p>Hair, make-up and photography for actors, models and headshots.</p></div><span class="arr">→</span></a></li>
+      </ul>
+      <div class="preview" aria-hidden="true">
+        <img class="on" src="images/haircut-styling.jpg" alt="" loading="lazy">
+        <img src="images/collection-2014-09.jpg" alt="" loading="lazy">
+        <img src="images/collection-2014-11.jpg" alt="" loading="lazy">
+        <img src="images/bridal.jpg" alt="" loading="lazy">
+        <img src="images/photography.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ERNESTO -->
+<section id="ernesto" class="ernesto dark">
+  <div class="wrap">
+    <div class="collage rv-up">
+      <img src="images/ernesto-domanico.jpg" alt="Ernesto Domanico, master stylist at Salon Solis" loading="lazy">
+      <img src="images/collection-2019-03.jpg" alt="Salon Solis 2019 Collection look by Ernesto Domanico" loading="lazy">
+      <span class="tag">Master Stylist</span>
+    </div>
+    <div class="rv-up">
+      <p class="eyebrow">Meet Ernesto Domanico</p>
+      <h2>The mastermind <em>behind the chair.</em></h2>
+      <p class="lead" style="margin-top:22px">Ernesto has built Salon Solis into one of Toronto's most respected names in hair. In the salon's new Harbord Village home, he brings the same vision to every appointment.</p>
+      <ul class="ticks">
+        <li>A one-on-one consultation before every cut and colour</li>
+        <li>The signature styling behind the Salon Solis collections</li>
+        <li>Bridal parties, editorial and camera-ready looks</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://salonsolis.com/torontosbestsalon/new-client-waive/">Book with Ernesto</a>
+        <a class="btn btn-line" href="https://salonsolis.com/torontosbestsalon/about/ernesto-domanico/"><span>His story</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES: the 4 feature cards from the current site -->
+<section id="experiences">
+  <div class="wrap">
+    <div class="head rv-up">
+      <div><p class="eyebrow">The Solis Experience</p><h2>More than <em>a haircut.</em></h2></div>
+      <a class="btn btn-line on-light" href="https://salonsolis.com/torontosbestsalon/about/solis-experience/"><span>Discover more</span></a>
+    </div>
+    <div class="exp">
+      <a class="card rv-up" href="https://salonsolis.com/torontosbestsalon/intro-view/holiday-gift-promotion/">
+        <div class="img"><img src="images/collection-2014-10.jpg" alt="" loading="lazy"><span>Holiday gifts</span></div>
+        <h3>L'Oréal Professionnel Products</h3><p>The professional products we use in the salon, to take home or give as a gift.</p><span class="more">Shop the promotion</span>
+      </a>
+      <a class="card rv-up" href="https://salonsolis.com/torontosbestsalon/intro-view/weddings/">
+        <div class="img"><img src="images/bridal.jpg" alt="" loading="lazy"></div>
+        <h3>Weddings</h3><p>The ultimate custom wedding experience, accommodating up to 15 people.</p><span class="more">Plan your day</span>
+      </a>
+      <a class="card rv-up" href="https://salonsolis.com/torontosbestsalon/intro-view/beauty-services/">
+        <div class="img"><img src="images/haircut-styling.jpg" alt="" loading="lazy"></div>
+        <h3>Beauty Services</h3><p>Professional stylists and image consultants for a complete makeover.</p><span class="more">See services</span>
+      </a>
+      <a class="card rv-up" href="https://salonsolis.com/torontosbestsalon/intro-view/pro-photography/">
+        <div class="img"><img src="images/photography.jpg" alt="" loading="lazy"></div>
+        <h3>Photography</h3><p>Studio sessions for actors, models and anyone who needs a great shot.</p><span class="more">Book a shoot</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews">
+  <div class="wrap">
+    <div class="head rv-up">
+      <div><p class="eyebrow">Testimonials</p><h2>A perfect <em>5-star</em> reputation.</h2></div>
+      <a class="btn btn-line on-light" href="https://salonsolis.com/torontosbestsalon/about/testimonials/"><span>Read all testimonials</span></a>
+    </div>
+    <div class="rv-grid">
+      <figure class="rv rv-up">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Always has, and will continue to be, the best hair salon in Toronto.”</blockquote>
+        <figcaption><img src="images/client-brett-innis.jpg" alt="" loading="lazy"><div>Brett Innis<span>Client</span></div></figcaption>
+      </figure>
+      <figure class="rv rv-up">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“My experiences at Salon Solis have been simply amazing. I kept going back to this salon over the past 8 years.”</blockquote>
+        <figcaption><img src="images/client-anastasia-lin.jpg" alt="" loading="lazy"><div><a href="https://salonsolis.com/torontosbestsalon/testimonial-view/testimonial-59/">Anastasia Lin</a><span>Client</span></div></figcaption>
+      </figure>
+      <figure class="rv rv-up">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Ernesto is amazing!!!!”</blockquote>
+        <figcaption><img src="images/client-tina-salicco.jpg" alt="" loading="lazy"><div>Tina Salicco<span>Bridal client</span></div></figcaption>
+      </figure>
+      <figure class="rv rv-up">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>“Every time I come here, the ‘Toronto's #1 Salon’ label is reinforced.”</blockquote>
+        <figcaption><img src="images/client-colombe-nadeau-oshea.jpg" alt="" loading="lazy"><div><a href="https://salonsolis.com/torontosbestsalon/testimonial-view/testimonial-109/">Colombe Nadeau O'Shea</a><span>Client</span></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- WEDDINGS -->
+<section class="wedding" id="weddings">
+  <div class="bg" aria-hidden="true"></div>
+  <span class="big15" aria-hidden="true">15</span>
+  <div class="wrap">
+    <div class="inner rv-up">
+      <p class="eyebrow">Best Bridal Packages</p>
+      <h2>The ultimate <em>custom wedding</em> experience.</h2>
+      <p>Hair and make-up for your whole bridal party, up to 15 people, so everyone looks their best on the day that matters most.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://salonsolis.com/torontosbestsalon/intro-view/weddings/">Plan your wedding look</a>
+        <a class="btn btn-line" href="https://salonsolis.com/torontosbestsalon/contacts/"><span>Ask a question</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="wrap">
+    <div class="head rv-up"><div><p class="eyebrow">How it works</p><h2>Your new look <em>in three steps.</em></h2></div>
+      <a class="btn btn-dark" href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book online →</a></div>
+    <div class="steps">
+      <div class="step rv-up"><span class="num">01</span><h3>Book online</h3><p>Choose your service and time in under a minute, or call 416-832-2419.</p></div>
+      <div class="step rv-up"><span class="num">02</span><h3>Consult</h3><p>We talk through your hair, your routine and the look you want before we begin.</p></div>
+      <div class="step rv-up"><span class="num">03</span><h3>Transform</h3><p>Leave with hair that looks great today and is easy to style tomorrow.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST NEWS -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv-up"><div><p class="eyebrow">Latest News</p><h2>From <em>the salon.</em></h2></div>
+      <a class="btn btn-line on-light" href="https://salonsolis.com/torontosbestsalon/blog/"><span>View all news</span></a></div>
+    <div class="news">
+      <a class="post rv-up" href="https://salonsolis.com/torontosbestsalon/uncategorized/a-new-chapter-of-luxury-salon-solis-relaunches-in-torontos-vibrant-harbord-village/">
+        <div class="img"><img src="images/ernesto-domanico.jpg" alt="" loading="lazy"></div>
+        <time datetime="2026-05-24">May 24, 2026</time>
+        <h3>A New Chapter of Luxury: Salon Solis Relaunches in Toronto's Vibrant Harbord Village</h3>
+        <p>The Toronto hair scene is experiencing a major shift, and it's happening just west of downtown.</p>
+      </a>
+      <a class="post rv-up" href="https://salonsolis.com/torontosbestsalon/uncategorized/the-mastermind-behind-the-chair-ernesto-domanicos-new-vision/">
+        <div class="img"><img src="images/collection-2019-04.jpg" alt="" loading="lazy"></div>
+        <time datetime="2026-05-24">May 24, 2026</time>
+        <h3>The Mastermind Behind the Chair: Ernesto Domanico's New Vision</h3>
+      </a>
+      <a class="post rv-up" href="https://salonsolis.com/torontosbestsalon/uncategorized/hair-colourist-wanted/">
+        <div class="img"><img src="images/colourist-wanted.jpg" alt="" loading="lazy"></div>
+        <time datetime="2026-07-08">July 8, 2026</time>
+        <h3>Hair Colourist Wanted</h3>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="visit dark">
+  <div class="wrap">
+    <div class="rv-up">
+      <p class="eyebrow">Visit us</p>
+      <h2>In the heart of <em>Harbord Village.</em></h2>
+      <dl>
+        <div><dt>Address</dt><dd>100 Harbord St., 2nd Floor<br>TORONTO, ONTARIO, M5S 1G6</dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+14168322419">416-832-2419</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:info@salonsolis.com">info@salonsolis.com</a></dd></div>
+      </dl>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book online</a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=Salon+Solis,+100+Harbord+St,+Toronto,+ON+M5S+1G6" target="_blank" rel="noopener"><span>Get directions</span></a>
+      </div>
+    </div>
+    <a class="map rv-up" href="https://www.google.com/maps/search/?api=1&query=Salon+Solis,+100+Harbord+St,+Toronto,+ON+M5S+1G6" target="_blank" rel="noopener" aria-label="Open Salon Solis, 100 Harbord St., Toronto in Google Maps">
+      <img src="images/map-100-harbord-st.jpg" alt="Map showing Salon Solis at 100 Harbord St., Toronto" loading="lazy">
+      <span class="pin" aria-hidden="true"></span>
+      <span class="pin-label"><b>Salon Solis</b>100 Harbord St., 2nd Floor</span>
+      <span class="map-open">Open in Google Maps ↗</span>
+      <small class="osm">© OpenStreetMap contributors</small>
+    </a>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rv-up">
+    <p class="eyebrow">Your chair is waiting</p>
+    <h2>Ready for <em>your new look?</em></h2>
+    <p>Appointments with Ernesto and the Solis team fill quickly. Reserve your spot today.</p>
+    <div class="cta-row">
+      <a class="btn btn-dark" href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book online</a>
+      <a class="btn btn-line on-light" href="tel:+14168322419"><span>Call 416-832-2419</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="about">
+        <a class="logo" href="https://salonsolis.com/torontosbestsalon/">Solis<small>L'Oréal Professionnel Salon</small></a>
+        <h4 style="margin-top:28px">About Us</h4>
+        <p style="margin-top:0">Salon Solis is a L'Oreal Professionnel Salon, holding a perfect 5-star rating in downtown Toronto that is recognized by both the critics and the global business directory consortium that is Google Inc. as being the Highest Rated L'Oreal Professionnel Salon and the Best Hair Salon and Makeover Studio in Toronto and all of Canada.</p>
+        <p style="margin-top:10px"><a class="gold-link" href="https://salonsolis.com/torontosbestsalon/about/">Read more →</a></p>
+        <div class="frating"><span class="stars">★★★★★</span> <b>5.0</b> · 650 reviews</div>
+        <img class="loreal" src="images/loreal-professionnel.jpg" width="214" height="72" alt="L'Oréal Professionnel Paris" loading="lazy">
+      </div>
+      <div><h4>About</h4><ul>
+        <li><a href="https://salonsolis.com/torontosbestsalon/about/bio/">Bio</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/about/solis-experience/">Solis Experience</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/about/products/">Best L'Oreal Products</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/about/testimonials/">Testimonials</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/about/ernesto-domanico/">Ernesto Domanico</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/best-salon-in-the-greater-toronto-area-gta/">Best in The GTA</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/canadas-best-salon/">Canada's Best Salon</a></li>
+      </ul></div>
+      <div><h4>Best Services</h4><ul>
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/haircutting-styling/">Haircutting and Styling</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/colouring-services/">Colouring Services</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/hair-extentions/">Hair Extensions</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/bridal-packages/">Bridal Packages and Make-Up</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/photography-studio-packages/">Photography Studio Packages</a></li>
+      </ul></div>
+      <div><h4>Media</h4><ul>
+        <li><a href="https://salonsolis.com/torontosbestsalon/portfolio/portfolio-1/">Portfolio Gallery</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/portfolio/videos/">Videos</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/blog/">News and Events</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/alternate-website/">Alternate Solis Website</a></li>
+      </ul></div>
+      <div><h4>Book &amp; Contact</h4><ul>
+        <li><a href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book Online</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/new-client-waive/">Book With Ernesto</a></li>
+        <li><a href="https://salonsolis.com/torontosbestsalon/contacts/">Contact Us</a></li>
+        <li style="margin-top:10px">100 Harbord St. 2nd Floor<br>Toronto, Ontario, M5S 1G6</li>
+        <li>Phone: <a href="tel:+14168322419">416-832-2419</a></li>
+        <li>E-mail: <a href="mailto:info@salonsolis.com">info@salonsolis.com</a></li>
+      </ul></div>
+    </div>
+    <!-- full footer text from the live site (kept for SEO) -->
+    <p class="ftext">Salon Solis - Toronto's Best Hair Salon and the Highest Rated Salon in all of Canada. Also known as: Best Downtown Hair Salon in Toronto and the Best Hair Salon in Canada. If you are looking for the Best Hair Salon in the Greater Toronto Area (GTA) and the Best Salon and Makeover Studio in all of Canada, then you have found it! Also recognized for multiple distinctions, awards and critically acclaimed praises throughout Ontario and all of Canada. Toronto's and Canada's Best Hairdresser: Ernesto Domanico. Featuring Top Haircutting, Top Styling and Top Colouring services as well as Best Hair Extensions, Top Bridal Packages and Top Make-Up services, along with Top Photography Studio Packages. Our Critics and Customers agree that Salon Solis is Toronto's Top Hair Salon and Canada's Best Salon and Makeover Studio that is ready to meet all of your styling, beauty and make-over needs. Featuring only the best of L'Oreal hair, skin and esthetics products in the #1 LOreal Salon in Toronto and all of Canada. Located in the heart of the city at: 100 Harbord St. 2nd Floor TORONTO, ONTARIO, M5S 1G6 Phone: 416-832-2419 E-mail: info@salonsolis.com</p>
+    <div class="fbase">
+      <nav aria-label="Footer" class="fnav">
+        <a href="https://salonsolis.com/torontosbestsalon/">Home</a>
+        <a href="https://salonsolis.com/torontosbestsalon/about/">About</a>
+        <a href="https://salonsolis.com/torontosbestsalon/portfolio/">Media</a>
+        <a href="https://ernestodomanico.com/">News</a>
+        <a href="https://salonsolis.com/torontosbestsalon/canadas-best-salon/">Canada's Best Salon</a>
+        <a href="https://salonsolis.com/torontosbestsalon/best-salon-in-the-greater-toronto-area-gta/">Best in The GTA</a>
+        <a href="https://besthairtorontocanada.salonsolis.com">Alternate Solis Website</a>
+        <a href="https://salonsolis.com/torontosbestsalon/contacts/">Contact Information</a>
+      </nav>
+      <span>© Salon Solis</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-line" href="tel:+14168322419"><span>Call</span></a>
+  <a class="btn btn-gold" href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book now</a>
+</div>
+
+<script>
+// Slider: autoplay 6s, arrows, keyboard, swipe, pause on hover/focus; no autoplay if reduced motion
+(() => {
+  const root = document.getElementById('slider'), slides = [...root.querySelectorAll('.slide')];
+  const credit = root.querySelector('.credit'), cur = document.getElementById('cur'), prog = document.getElementById('prog');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, timer;
+  const load = n => { const img = slides[n].querySelector('img[data-src]'); if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); } };
+  function show(n) {
+    slides[i].classList.remove('active');
+    i = (n + slides.length) % slides.length;
+    load(i); load((i + 1) % slides.length);
+    slides[i].classList.add('active');
+    const [t, d] = slides[i].dataset.c.split('|');
+    credit.innerHTML = '<b>' + t + '</b>' + d;
+    cur.textContent = String(i + 1).padStart(2, '0');
+    play();
+  }
+  function play() {
+    clearTimeout(timer); prog.classList.remove('run');
+    if (still) return;
+    void prog.offsetWidth; prog.classList.add('run');
+    timer = setTimeout(() => show(i + 1), 6000);
+  }
+  function pause() { clearTimeout(timer); prog.classList.remove('run'); }
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('prev').onclick = () => show(i - 1);
+  root.addEventListener('mouseenter', pause); root.addEventListener('mouseleave', play);
+  root.addEventListener('focusin', pause); root.addEventListener('focusout', play);
+  root.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+  let x0 = null;
+  root.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive: true});
+  root.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  load(1); play();
+})();
+
+// Services hover preview
+const prev = document.querySelectorAll('.preview img');
+document.querySelectorAll('.svc-list a').forEach(a => {
+  const on = () => prev.forEach((p, k) => p.classList.toggle('on', k == a.dataset.i));
+  a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+});
+
+// Mobile menu
+const mnav = document.getElementById('mnav'), burger = document.querySelector('.burger');
+const setNav = open => { mnav.hidden = false; requestAnimationFrame(() => mnav.classList.toggle('open', open)); burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
+burger.onclick = () => setNav(true);
+mnav.querySelector('.x button').onclick = () => setNav(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+
+// Scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.rv-up').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
