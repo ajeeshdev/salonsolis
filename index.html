@@ -63,6 +63,7 @@ section{padding:120px 0}
 /* utility bar */
 .util{background:var(--gold);color:var(--black);font-size:.78rem;font-weight:600}
 .util .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+@media (max-width:900px){.util .wrap{justify-content:center}}
 .util a{text-decoration:none}
 .util a:hover{text-decoration:underline}
 
@@ -106,6 +107,7 @@ section{padding:120px 0}
 .slide.active img{transform:scale(1)}
 .slider::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,13,11,.82) 0%,rgba(15,13,11,.45) 45%,rgba(15,13,11,.05) 75%),linear-gradient(0deg,rgba(15,13,11,.7) 0%,transparent 35%);pointer-events:none}
 .slide-ui{position:absolute;inset:0;z-index:2;color:var(--cream);display:flex;flex-direction:column;justify-content:center}
+.slide-ui h1 em{display:block}
 .slide-ui h1{font-size:clamp(2.6rem,5.2vw,5rem);max-width:11ch;margin-bottom:22px}
 .slide-ui .lead{color:#e3dacd;margin-bottom:34px;max-width:46ch}
 .slide-ui .eyebrow{color:var(--gold)}
@@ -116,7 +118,9 @@ section{padding:120px 0}
 .ctrls{display:flex;align-items:center;gap:16px;flex:none}
 .count{font-family:var(--display);font-size:1.1rem;letter-spacing:.05em}
 .count i{color:#8a8175;font-style:normal}
-.ctrls button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,241,233,.4);background:transparent;color:var(--cream);cursor:pointer;font-size:1.1rem;transition:.2s}
+.ctrls button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(246,241,233,.4);background:rgba(15,13,11,.25);backdrop-filter:blur(4px);color:var(--cream);cursor:pointer;display:grid;place-items:center;transition:.2s}
+.ctrls button svg{width:13px;height:20px}
+.ctrls button:hover{border-color:var(--gold)}
 .ctrls button:hover{background:var(--cream);color:var(--black)}
 .progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0;z-index:3}
 .progress.run{animation:prog 6s linear forwards}
@@ -126,7 +130,7 @@ section{padding:120px 0}
 .marquee{background:var(--black);color:var(--cream);border-top:1px solid var(--line-dk);overflow:hidden;white-space:nowrap;padding:22px 0}
 .marquee div{display:inline-block;animation:mq 38s linear infinite;font-family:var(--display);font-size:1.6rem;letter-spacing:.04em}
 .marquee span{margin:0 28px}
-.marquee span:nth-child(even){color:var(--gold)}
+.marquee .ic{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.6%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%276%27 cy=%276%27 r=%273%27/%3E%3Ccircle cx=%276%27 cy=%2718%27 r=%273%27/%3E%3Cpath d=%27M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%271.6%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%276%27 cy=%276%27 r=%273%27/%3E%3Ccircle cx=%276%27 cy=%2718%27 r=%273%27/%3E%3Cpath d=%27M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12%27/%3E%3C/svg%3E") center/contain no-repeat}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* intro */
@@ -197,7 +201,7 @@ section{padding:120px 0}
 .wedding .inner{max-width:600px}
 .wedding .eyebrow{color:var(--gold)}
 .wedding h2{margin-bottom:20px}
-.wedding p{color:#e3dacd;font-size:1.15rem;margin-bottom:36px}
+.wedding p:not(.eyebrow){color:#e3dacd;font-size:1.15rem;margin-bottom:36px}
 .big15{position:absolute;right:6%;bottom:-40px;font-family:var(--display);font-size:clamp(10rem,22vw,22rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,164,106,.55);pointer-events:none}
 
 /* steps */
@@ -282,23 +286,59 @@ footer .about p{margin-top:18px;max-width:34ch}
   .stats div,.stats div+div{border-right:0;border-bottom:1px solid var(--line);padding:22px 0}
   .steps,.news{grid-template-columns:1fr}
   .step,.step+.step{padding:32px 0;border-left:0;border-bottom:1px solid var(--line)}
-  .slider{height:78vh;min-height:520px}
+  .slider{height:auto}
+  .slides{position:relative;height:clamp(240px,62vw,480px)}
+  .slides::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,13,11,.75),transparent 45%);pointer-events:none}
+  .slider::after{display:none}
   .slide img{object-position:center 30%}
-  .slider::after{background:linear-gradient(0deg,rgba(15,13,11,.92) 0%,rgba(15,13,11,.55) 50%,rgba(15,13,11,.2) 100%)}
-  .slide-ui{justify-content:flex-end;padding-bottom:150px}
+  .slide-ui{position:relative;inset:auto;display:block;padding:30px 0 40px;background:var(--black)}
+  .slide-ui h1{max-width:none;font-size:clamp(2.3rem,9vw,3.6rem);margin-bottom:16px}
+  .slide-ui .lead{font-size:1rem;margin-bottom:26px}
+  .slide-ui .eyebrow{font-size:.62rem;letter-spacing:.16em}
+  .slide-ui .eyebrow::before{display:none}
+  .slide-bar{bottom:auto;top:calc(clamp(240px,62vw,480px) - 64px)}
+  .slide-bar .wrap{justify-content:flex-end}
   .credit{display:none}
-  .slide-bar .wrap{justify-content:flex-start}
+  .ctrls button{width:44px;height:44px}
+  .head{margin-bottom:36px}
+  /* reviews and feature cards become swipeable rows instead of a long stack */
+  .exp,.rv-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;gap:14px;margin:0 -22px;padding:0 22px 10px;scrollbar-width:none}
+  .exp::-webkit-scrollbar,.rv-grid::-webkit-scrollbar{display:none}
+  .exp>*{flex:0 0 min(72%,320px);scroll-snap-align:start}
+  .rv-grid>*{flex:0 0 min(84%,360px);scroll-snap-align:start}
+  .exp .rv-up,.rv-grid .rv-up{opacity:1;transform:none}
+  .post .img,.post:first-child .img{aspect-ratio:16/10}
+  .post:first-child h3{font-size:1.6rem}
+  .big15{display:none}
+  .wedding{padding:90px 0}
+  .wedding .bg::after{background:linear-gradient(0deg,rgba(15,13,11,.92) 30%,rgba(15,13,11,.55))}
 }
 @media (max-width:600px){
   .top .wrap{height:70px}
   .logo{font-size:1.6rem}
-  .exp,.rv-grid,.fgrid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .fgrid{grid-template-columns:1fr 1fr;gap:32px 20px;grid-auto-flow:dense}
+  .fgrid .about,.fgrid>div:nth-child(3),.fgrid>div:nth-child(5){grid-column:1/-1}
+  .eyebrow{font-size:.66rem;letter-spacing:.18em}
+  .ftext{font-size:.7rem}
+  .svc-list a{grid-template-columns:64px 1fr 36px;gap:14px;padding:20px 0}
+  .svc-list a:hover,.svc-list a:focus-visible{padding-left:0}
+  .svc-list .thumb{width:64px;height:64px}
+  .svc-list h3{font-size:1.3rem}
+  .svc-list p{font-size:.85rem;line-height:1.5}
+  .svc-list .arr{width:36px;height:36px;font-size:.9rem}
+  .intro h2{font-size:1.9rem}
+  .ernesto .wrap{gap:36px}
+  .visit dd{font-size:1.15rem}
+  .map,.map img{min-height:300px}
   .cta-row .btn{flex:1}
   .collage{padding:0 12% 12% 0}
   .collage .tag{left:0}
   .big15{font-size:9rem;bottom:-20px}
-  .mbar{display:grid;grid-template-columns:1fr 1.6fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--black);border-top:1px solid var(--line-dk);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
-  .mbar .btn{padding:15px;color:var(--cream)}
+  .mbar{display:grid;grid-template-columns:52px 52px 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--black);border-top:1px solid var(--line-dk);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+  .mbar .btn{padding:15px 10px;color:var(--cream)}
+  .mbar .ico{display:grid;place-items:center;border:1px solid var(--line-dk);color:var(--cream)}
+  .mbar .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .mbar .btn-gold{color:var(--black)}
   footer{padding-bottom:110px}
 }
@@ -306,13 +346,68 @@ footer .about p{margin-top:18px;max-width:34ch}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv-up{opacity:1;transform:none}
 }
+
+/* floating contact buttons + chat */
+.fab{position:fixed;right:22px;bottom:22px;z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.fab-btn{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;color:var(--black);background:var(--cream);box-shadow:0 10px 24px -8px rgba(0,0,0,.45);transition:transform .2s,background .2s;text-decoration:none;position:relative}
+.fab-btn:hover{transform:translateY(-2px) scale(1.04)}
+.fab-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fab-btn .tip{position:absolute;right:66px;top:50%;transform:translateY(-50%);background:var(--black);color:var(--cream);font-size:.75rem;font-weight:600;letter-spacing:.06em;padding:7px 12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab-btn:hover .tip,.fab-btn:focus-visible .tip{opacity:1}
+.fab-call{background:#2f9e5b;color:#fff}
+.fab-chat{width:62px;height:62px;background:var(--gold)}
+.fab-chat svg{width:26px;height:26px}
+.fab-chat .ping{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:#e0483e;border:2px solid var(--gold)}
+.teaser{position:absolute;right:76px;bottom:6px;width:240px;background:#fff;color:var(--black);padding:14px 34px 14px 16px;font-size:.9rem;line-height:1.45;box-shadow:0 18px 40px -12px rgba(0,0,0,.4);border-radius:14px 14px 4px 14px;cursor:pointer}
+.teaser button{position:absolute;top:6px;right:8px;background:none;border:0;font-size:1.1rem;color:var(--muted);cursor:pointer}
+.chat{position:fixed;right:22px;bottom:100px;z-index:75;width:380px;max-height:min(620px,calc(100vh - 130px));display:flex;flex-direction:column;background:var(--cream);box-shadow:0 30px 70px -20px rgba(0,0,0,.55);border-radius:16px;overflow:hidden}
+.chat[hidden]{display:none}
+.chat{padding:0}
+.fab.open .fab-btn:not(.fab-chat){display:none}
+.chat-head{background:var(--black);color:var(--cream);padding:16px 18px;display:flex;align-items:center;gap:12px}
+.chat-head .av{width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--black);display:grid;place-items:center;font-family:var(--brand);font-weight:600}
+.chat-head b{display:block;font-size:.95rem}
+.chat-head small{color:#9fd8b4;font-size:.75rem}
+.chat-head small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2f9e5b;margin-right:6px}
+.chat-head button{margin-left:auto;background:none;border:0;color:var(--cream);width:36px;height:36px;cursor:pointer}
+.chat-head button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.chat-log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:.92rem}
+.msg{max-width:86%;padding:11px 14px;line-height:1.5;border-radius:14px}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--black);color:var(--cream);border-bottom-right-radius:4px;align-self:flex-end}
+.msg a{color:var(--gold-dk);font-weight:600}
+.msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.msg .acts a{background:var(--black);color:var(--cream);text-decoration:none;font-size:.75rem;letter-spacing:.06em;padding:8px 12px;font-weight:600}
+.msg .acts a.gold{background:var(--gold);color:var(--black)}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+.chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px}
+.chat-quick button{background:transparent;border:1px solid var(--gold-dk);color:var(--black);border-radius:999px;padding:7px 13px;font:inherit;font-size:.8rem;cursor:pointer}
+.chat-quick button:hover{background:var(--gold);border-color:var(--gold)}
+.chat-form{display:flex;border-top:1px solid var(--line);background:#fff}
+.chat-form input{flex:1;border:0;padding:16px 18px;font:inherit;font-size:.92rem;background:transparent;outline:none}
+.chat-form button{width:56px;border:0;background:none;color:var(--gold-dk);cursor:pointer}
+.chat-form button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cb-form{display:grid;gap:8px;margin-top:10px}
+.cb-form input,.cb-form select{width:100%;padding:10px 12px;border:1px solid var(--line);font:inherit;font-size:.88rem;background:var(--cream)}
+.cb-form button{background:var(--gold);border:0;padding:11px;font:inherit;font-weight:700;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+@media (max-width:600px){
+  .fab{right:14px;bottom:84px;gap:10px}
+  .fab-btn:not(.fab-chat){display:none}
+  .fab-btn{width:48px;height:48px}.fab-chat{width:56px;height:56px}
+  .fab-btn .tip{display:none}
+  .chat{left:10px;right:10px;width:auto;bottom:80px;max-height:calc(100vh - 100px)}
+  .teaser{width:200px;right:66px}
+}
 </style>
 </head>
 <body>
 
 <div class="util">
   <div class="wrap">
-    <span>✦ Now open in Harbord Village · 100 Harbord St., 2nd Floor</span>
+    <span>✦ Now open in Harbord Village<span class="hide-s"> · 100 Harbord St., 2nd Floor</span></span>
     <span class="hide-s"><a href="tel:+14168322419">416-832-2419</a> &nbsp;·&nbsp; <a href="https://salonsolis.com/torontosbestsalon/new-client-waive/">New clients: book with Ernesto →</a></span>
   </div>
 </div>
@@ -437,8 +532,9 @@ footer .about p{margin-top:18px;max-width:34ch}
       <p class="credit" aria-live="polite"><b>Salon Solis 2019 Collection</b>Hair by Ernesto Domanico and Dino Tolentino. Photography by Daniel Alvarado.</p>
       <div class="ctrls">
         <span class="count"><span id="cur">01</span> <i>/ 12</i></span>
-        <button id="prev" aria-label="Previous slide">←</button>
-        <button id="next" aria-label="Next slide">→</button>
+        <!-- Font Awesome Free chevrons (CC BY 4.0, fontawesome.com) -->
+        <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 320 512" width="14" height="22" aria-hidden="true" fill="currentColor"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></button>
+        <button id="next" aria-label="Next slide"><svg viewBox="0 0 320 512" width="14" height="22" aria-hidden="true" fill="currentColor"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></button>
       </div>
     </div>
   </div>
@@ -446,8 +542,8 @@ footer .about p{margin-top:18px;max-width:34ch}
 </section>
 
 <div class="marquee" aria-hidden="true"><div>
-  <span>Haircutting &amp; Styling</span><span>✦</span><span>Colour</span><span>✦</span><span>Hair Extensions</span><span>✦</span><span>Bridal &amp; Make-Up</span><span>✦</span><span>Photography Studio</span><span>✦</span>
-  <span>Haircutting &amp; Styling</span><span>✦</span><span>Colour</span><span>✦</span><span>Hair Extensions</span><span>✦</span><span>Bridal &amp; Make-Up</span><span>✦</span><span>Photography Studio</span><span>✦</span>
+  <span>Haircutting &amp; Styling</span><span class="ic"></span><span>Colour</span><span class="ic"></span><span>Hair Extensions</span><span class="ic"></span><span>Bridal &amp; Make-Up</span><span class="ic"></span><span>Photography Studio</span><span class="ic"></span>
+  <span>Haircutting &amp; Styling</span><span class="ic"></span><span>Colour</span><span class="ic"></span><span>Hair Extensions</span><span class="ic"></span><span>Bridal &amp; Make-Up</span><span class="ic"></span><span>Photography Studio</span><span class="ic"></span>
 </div></div>
 
 <!-- INTRO -->
@@ -738,8 +834,32 @@ footer .about p{margin-top:18px;max-width:34ch}
   </div>
 </footer>
 
+
+<!-- Floating quick contact -->
+<div class="fab">
+  <a class="fab-btn" href="mailto:info@salonsolis.com?subject=Appointment%20enquiry" aria-label="Email Salon Solis"><span class="tip">info@salonsolis.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+  <a class="fab-btn fab-call" href="tel:+14168322419" aria-label="Call Salon Solis at 416-832-2419"><span class="tip">Call 416-832-2419</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  <button class="fab-btn fab-chat" id="chatBtn" aria-label="Chat with us" aria-controls="chat" aria-expanded="false"><span class="ping" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></button>
+  <div class="teaser" id="teaser" hidden><button aria-label="Dismiss">×</button>Hi! Looking for a new look? I can help you book in under a minute.</div>
+</div>
+
+<section class="chat" id="chat" role="dialog" aria-label="Chat with Salon Solis" hidden>
+  <div class="chat-head">
+    <span class="av" aria-hidden="true">S</span>
+    <div><b>Solis Concierge</b><small>Online · replies instantly</small></div>
+    <button id="chatClose" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <div class="chat-quick" id="chatQuick"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <input id="chatIn" maxlength="300" placeholder="Ask about booking, services, weddings…" aria-label="Your message">
+    <button aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+  </form>
+</section>
+
 <div class="mbar">
-  <a class="btn btn-line" href="tel:+14168322419"><span>Call</span></a>
+  <a class="ico" href="tel:+14168322419" aria-label="Call 416-832-2419"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+  <a class="ico" href="mailto:info@salonsolis.com?subject=Appointment%20enquiry" aria-label="Email info@salonsolis.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
   <a class="btn btn-gold" href="https://salonsolis.com/torontosbestsalon/contacts/book-online/">Book now</a>
 </div>
 
@@ -796,6 +916,105 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false
 // Scroll reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
 document.querySelectorAll('.rv-up').forEach(el => io.observe(el));
+
+// Chat assistant: scripted answers from facts on the site; no data leaves the page except via the user's own mail app.
+// shortcut: keyword matching, not AI. Upgrade to a hosted assistant (with a server holding the API key) if questions outgrow it.
+(() => {
+  const BOOK = 'https://salonsolis.com/torontosbestsalon/contacts/book-online/';
+  const ERNESTO = 'https://salonsolis.com/torontosbestsalon/new-client-waive/';
+  const U = 'https://salonsolis.com/torontosbestsalon/';
+  const btn = (href, label, gold) => `<a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}${gold ? ' class="gold"' : ''}>${label}</a>`;
+  const bookActs = `<div class="acts">${btn(BOOK, 'Book online', true)}${btn('tel:+14168322419', 'Call us')}</div>`;
+  const MAIN = ['Book an appointment', 'Services', 'Prices', 'Weddings', 'Location', 'Request a callback'];
+
+  // Order matters: the first matching intent wins (e.g. "how much is a haircut" is a price question).
+  const intents = [
+    ['callback', /call ?back|call me|contact me|get back to me/i, () => callbackForm(), []],
+    ['prices', /price|cost|how much|\$|rate|fee|charge/i, () => `Prices depend on your hair and the look you want, so we confirm them during your consultation. Call <a href="tel:+14168322419">416-832-2419</a> for a quote, or book and we'll go over it with you.${bookActs}`, ['Book an appointment', 'Request a callback']],
+    ['weddings', /wedd|bride|bridal|bridesmaid|party|event/i, () => `We offer the ultimate custom wedding experience: hair and make-up for your bridal party, <b>up to 15 people</b>.<div class="acts">${btn(U + 'intro-view/weddings/', 'Wedding packages', true)}${btn('mailto:info@salonsolis.com?subject=Wedding%20enquiry', 'Email us')}</div>`, ['Request a callback', 'Prices']],
+    ['ernesto', /ernesto|owner|master|best stylist|domanico/i, () => `Ernesto Domanico is our master stylist and the vision behind Salon Solis. New clients can book with him directly.<div class="acts">${btn(ERNESTO, 'Book with Ernesto', true)}${btn(U + 'about/ernesto-domanico/', 'His story')}</div>`, ['Services', 'Prices']],
+    ['book', /book|appoint|reserv|schedul|availab|slot|open|hour|today|tomorrow|when/i, () => `You can book online in under a minute and see available times there. New clients can also book directly with Ernesto.<div class="acts">${btn(BOOK, 'Book online', true)}${btn(ERNESTO, 'Book with Ernesto')}${btn('tel:+14168322419', 'Call')}</div>`, ['Services', 'Location']],
+    ['colour', /colou?r|balayage|highlight|blonde|dye|tint|grey|gray/i, () => `Our colour services use L'Oréal Professionnel, from dimensional colour to corrections.<div class="acts">${btn(U + 'blog/colouring-services/', 'Colour services')}${btn(BOOK, 'Book colour', true)}</div>`, ['Prices', 'Request a callback']],
+    ['extensions', /extension|length|volume/i, () => `We offer hair extensions for length and volume that blend with your own hair.<div class="acts">${btn(U + 'blog/hair-extentions/', 'Extensions')}${btn(BOOK, 'Book a consultation', true)}</div>`, ['Prices', 'Request a callback']],
+    ['cut', /cut|trim|style|styling|curl|blow/i, () => `Our haircutting and styling is tailored to your face, texture and lifestyle, including curly hair.<div class="acts">${btn(U + 'blog/haircutting-styling/', 'Cuts & styling')}${btn(BOOK, 'Book a cut', true)}</div>`, ['Prices', 'Book an appointment']],
+    ['photo', /photo|headshot|model|actor|shoot|portfolio/i, () => `We offer photography studio packages with hair and make-up for actors, models and headshots.<div class="acts">${btn(U + 'blog/photography-studio-packages/', 'Photo packages', true)}</div>`, ['Request a callback']],
+    ['makeup', /make ?up|makeover|beauty/i, () => `Our stylists and image consultants do make-up and complete makeovers.<div class="acts">${btn(U + 'blog/bridal-packages/', 'Make-up & bridal')}${btn(BOOK, 'Book now', true)}</div>`, ['Weddings', 'Prices']],
+    ['products', /product|shampoo|l.?or[eé]al|gift|buy|shop/i, () => `We're a L'Oréal Professionnel salon and carry the products we use in the chair.<div class="acts">${btn(U + 'about/products/', 'Our products', true)}</div>`, ['Book an appointment']],
+    ['services', /service|offer|do you do|menu|treatment/i, () => `Here's what we do best:<br>• <a href="${U}blog/haircutting-styling/" target="_blank" rel="noopener">Haircutting & styling</a><br>• <a href="${U}blog/colouring-services/" target="_blank" rel="noopener">Colour</a><br>• <a href="${U}blog/hair-extentions/" target="_blank" rel="noopener">Hair extensions</a><br>• <a href="${U}blog/bridal-packages/" target="_blank" rel="noopener">Bridal & make-up</a><br>• <a href="${U}blog/photography-studio-packages/" target="_blank" rel="noopener">Photography studio</a>${bookActs}`, ['Prices', 'Weddings']],
+    ['location', /where|locat|address|direction|map|find you|harbord|parking|subway|ttc/i, () => `We're at <b>100 Harbord St., 2nd Floor</b>, Toronto, ON M5S 1G6, in Harbord Village.<div class="acts">${btn('https://www.google.com/maps/search/?api=1&query=Salon+Solis,+100+Harbord+St,+Toronto,+ON+M5S+1G6', 'Get directions', true)}</div>`, ['Book an appointment']],
+    ['jobs', /job|hiring|career|work for|colourist wanted|resume/i, () => `We're hiring a hair colourist! <div class="acts">${btn(U + 'uncategorized/hair-colourist-wanted/', 'See the job', true)}${btn('mailto:info@salonsolis.com?subject=Job%20application', 'Email us')}</div>`, []],
+    ['contact', /human|person|talk|speak|phone|email|contact|number/i, () => `Happy to connect you with the team:<br>📞 <a href="tel:+14168322419">416-832-2419</a><br>✉️ <a href="mailto:info@salonsolis.com">info@salonsolis.com</a>`, ['Request a callback', 'Book an appointment']],
+    ['thanks', /thank|thx|great|perfect|awesome/i, () => `You're welcome! We'd love to see you at Solis. ✨${bookActs}`, []],
+    ['hello', /^(hi|hey|hello|good (morning|afternoon|evening))\b/i, () => `Hello! What can I help you with today?`, MAIN],
+  ];
+  const match = text => (intents.find(([, re]) => re.test(text)) || [null])[0];
+
+  const log = document.getElementById('chatLog'), quick = document.getElementById('chatQuick');
+  const chat = document.getElementById('chat'), open = document.getElementById('chatBtn'), teaser = document.getElementById('teaser');
+  let started = false;
+
+  function add(html, who) {
+    const m = document.createElement('div');
+    m.className = 'msg ' + who;
+    if (who === 'me') m.textContent = html; else m.innerHTML = html; // user text is never parsed as HTML
+    log.appendChild(m); log.scrollTop = log.scrollHeight;
+    return m;
+  }
+  function setQuick(list) {
+    quick.innerHTML = '';
+    list.forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => ask(q); quick.appendChild(b); });
+  }
+  function reply(html, next) {
+    const t = add('<span class="typing"><i></i><i></i><i></i></span>', 'bot');
+    setQuick([]);
+    setTimeout(() => { t.innerHTML = html; log.scrollTop = log.scrollHeight; setQuick(next); }, 650);
+  }
+  function ask(text) {
+    text = text.trim(); if (!text) return;
+    add(text, 'me');
+    const id = match(text), hit = intents.find(i => i[0] === id);
+    if (id === 'callback') { reply(callbackForm(), []); setTimeout(bindCallback, 700); return; }
+    if (hit) reply(hit[2](), hit[3].length ? hit[3] : MAIN.slice(0, 4));
+    else reply(`I'm not sure about that one, but our team can help. Call <a href="tel:+14168322419">416-832-2419</a> or email <a href="mailto:info@salonsolis.com">info@salonsolis.com</a>.`, MAIN);
+  }
+  function callbackForm() {
+    return `Leave your details and the team will call you back.<form class="cb-form" id="cbForm">
+      <input name="name" required maxlength="60" placeholder="Your name" aria-label="Your name">
+      <input name="phone" required type="tel" maxlength="20" pattern="[0-9+()\\-. ]{7,20}" placeholder="Phone number" aria-label="Phone number">
+      <select name="service" aria-label="Service"><option>Haircut & styling</option><option>Colour</option><option>Hair extensions</option><option>Bridal / wedding</option><option>Photography</option><option>Not sure yet</option></select>
+      <button>Request callback</button></form>`;
+  }
+  function bindCallback() {
+    const f = document.getElementById('cbForm'); if (!f) return;
+    f.removeAttribute('id');
+    f.onsubmit = e => {
+      e.preventDefault();
+      const d = new FormData(f);
+      const body = `Please call me back.\n\nName: ${d.get('name')}\nPhone: ${d.get('phone')}\nService: ${d.get('service')}`;
+      // shortcut: opens the visitor's mail app; replace with a form endpoint to capture leads without it.
+      location.href = 'mailto:info@salonsolis.com?subject=' + encodeURIComponent('Callback request: ' + d.get('service')) + '&body=' + encodeURIComponent(body);
+      f.querySelectorAll('input,select,button').forEach(el => el.disabled = true);
+      reply(`Thanks, ${String(d.get('name')).replace(/[<>&"]/g, '')}! Send the email that just opened and we'll call you at ${String(d.get('phone')).replace(/[<>&"]/g, '')}. Prefer to book now?${bookActs}`, []);
+    };
+  }
+  function toggle(show) {
+    chat.hidden = !show; open.setAttribute('aria-expanded', show); teaser.hidden = true; open.parentElement.classList.toggle('open', show);
+    open.querySelector('.ping')?.remove();
+    if (show && !started) { started = true; add(`Hi! 👋 I'm the Solis concierge. I can help you book, find a service, or answer questions about our salon.`, 'bot'); setQuick(MAIN); }
+    if (show) document.getElementById('chatIn').focus(); else open.focus();
+  }
+  open.onclick = () => toggle(chat.hidden);
+  document.getElementById('chatClose').onclick = () => toggle(false);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !chat.hidden) toggle(false); });
+  document.getElementById('chatForm').onsubmit = e => { e.preventDefault(); const i = document.getElementById('chatIn'); ask(i.value); i.value = ''; };
+  teaser.onclick = e => { if (e.target.tagName === 'BUTTON') { teaser.hidden = true; e.stopPropagation(); } else toggle(true); };
+  if (!sessionStorage.getItem('solisTeaser')) setTimeout(() => { if (chat.hidden) { teaser.hidden = false; sessionStorage.setItem('solisTeaser', '1'); } }, 8000);
+
+  // self-check: intent routing
+  [['how much is a haircut', 'prices'], ['can I book for tomorrow', 'book'], ['where are you located', 'location'],
+   ['do you do balayage', 'colour'], ['wedding for 10 people', 'weddings'], ['please call me back', 'callback'], ['asdfgh', null]]
+    .forEach(([q, want]) => console.assert(match(q) === want, 'chat intent', q, match(q), want));
+})();
 </script>
 </body>
 </html>
